@@ -464,8 +464,11 @@ public final class OrderBookDirectImpl implements IOrderBook {
         if (filled == orderToMove.size) {
             // order was fully matched - removing
             orderIdIndex.remove(cmd.orderId);
-            // returning free object back to the pool
+            // returning free objects back to the pool
             objectsPool.put(ObjectsPool.DIRECT_ORDER, orderToMove);
+            if (freeBucket != null) {
+                objectsPool.put(ObjectsPool.DIRECT_BUCKET, freeBucket);
+            }
             return CommandResultCode.SUCCESS;
         }
 
@@ -502,6 +505,9 @@ public final class OrderBookDirectImpl implements IOrderBook {
         if (filled == orderToReplace.size) {
             orderIdIndex.remove(cmd.orderId);
             objectsPool.put(ObjectsPool.DIRECT_ORDER, orderToReplace);
+            if (freeBucket != null) {
+                objectsPool.put(ObjectsPool.DIRECT_BUCKET, freeBucket);
+            }
             return CommandResultCode.SUCCESS;
         }
 
